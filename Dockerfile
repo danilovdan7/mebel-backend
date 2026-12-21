@@ -2,7 +2,6 @@ FROM node:20-bookworm-slim
 
 WORKDIR /app
 
-# Инструменты для сборки better-sqlite3
 RUN apt-get update && apt-get install -y python3 make g++ \
     && rm -rf /var/lib/apt/lists/*
 
@@ -10,6 +9,7 @@ COPY package*.json ./
 RUN npm install
 
 COPY . .
+RUN npm rebuild bcrypt better-sqlite3
 
 ENV PORT=3000
 EXPOSE 3000
